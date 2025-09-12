@@ -4,6 +4,8 @@ import java.util.Set; // 追加
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult; //入力チェックで追加
+import org.springframework.validation.annotation.Validated; //入力チェックで追加
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute; //登録機能で追加
 import org.springframework.web.bind.annotation.PathVariable; //更新機能で追加
@@ -41,7 +43,11 @@ public class UserController {
 
     /** User登録処理 */
     @PostMapping("/register")
-    public String postRegister(User user) {
+    public String postRegister(@Validated User user, BindingResult res, Model model) { //入力チェックで追加
+    	if(res.hasErrors()) {
+    		//エラーあり
+    		return getRegister(user); //エラーの場合getRegister() メソッドを呼び出すことで、User登録画面を表示
+    	}
         // User登録
         service.saveUser(user);//引数にエンティティを指定することで、HTMLのFormの項目値が、引数のuserの属性としてセットされた状態で受け取ることができ
         // 一覧画面にリダイレクト
