@@ -23,6 +23,8 @@
             <td th:text="${user.gender}"></td>
             <td th:text="${user.age}"></td>
             <td th:text="${user.email}"></td>
+            <!-- 更新画面へのリンク -->
+            <td><a th:href="@{/user/update/{id}/(id=${user.id})}">更新</a>
         </tr>
     </table>
 </body>
