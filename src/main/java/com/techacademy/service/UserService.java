@@ -1,6 +1,7 @@
 package com.techacademy.service;
 
 import java.util.List;
+import java.util.Set; // 削除機能追加
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;//登録機能追加
 
@@ -30,6 +31,14 @@ public class UserService {
     @Transactional
     public User saveUser(User user) {
     	return userRepository.save(user);
+    }
+    
+    /** Userの削除を行う */
+    @Transactional
+    public void deleteUser(Set<Integer> idck) {
+        for(Integer id : idck) {
+            userRepository.deleteById(id);
+        }
     }
 
 }
