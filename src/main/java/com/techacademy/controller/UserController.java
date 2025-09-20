@@ -17,7 +17,7 @@ import com.techacademy.entity.User; // 追加
 import com.techacademy.service.UserService;
 
 @Controller
-@RequestMapping("user")
+@RequestMapping("/user")
 public class UserController {
 	private final UserService service;
 
